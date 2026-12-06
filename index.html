@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#080808;
+    color:#fff;
+    min-height:100vh;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.demo-banner{
+    width:100%;
+    background:#c40000;
+    color:#fff;
+    text-align:center;
+    padding:9px;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    position:relative;
+    z-index:1000;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+#loginPage{
+    min-height:calc(100vh - 34px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    background:
+        radial-gradient(circle at top right,rgba(180,0,0,.18),transparent 35%),
+        radial-gradient(circle at bottom left,rgba(255,0,0,.08),transparent 35%),
+        #080808;
+}
+
+.login-box{
+    width:100%;
+    max-width:430px;
+    background:#111;
+    border:1px solid #292929;
+    border-radius:20px;
+    padding:38px 30px;
+    box-shadow:0 25px 70px rgba(0,0,0,.6);
+}
+
+.logo-icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 30px rgba(255,0,0,.25);
+}
+
+.logo-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+.logo-title{
+    text-align:center;
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo-subtitle{
+    text-align:center;
+    color:#999;
+    margin-top:7px;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-wrapper input{
+    width:100%;
+    height:48px;
+    background:#080808;
+    border:1px solid #333;
+    border-radius:10px;
+    color:#fff;
+    padding:0 45px 0 15px;
+    outline:none;
+}
+
+.input-wrapper input:focus{
+    border-color:#e00000;
+}
+
+.eye-btn{
+    position:absolute;
+    right:8px;
+    top:6px;
+    width:36px;
+    height:36px;
+    background:#222;
+    color:#fff;
+    border:0;
+    border-radius:8px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-top:20px;
+}
+
+.key{
+    height:48px;
+    border:1px solid #333;
+    border-radius:9px;
+    background:#1a1a1a;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    transition:.15s;
+}
+
+.key:hover{
+    background:#292929;
+    border-color:#555;
+}
+
+.key.delete{
+    color:#ff5c5c;
+}
+
+.key.clear{
+    color:#ff4444;
+}
+
+.login-btn{
+    width:100%;
+    height:50px;
+    margin-top:20px;
+    border:0;
+    border-radius:10px;
+    background:#d40000;
+    color:#fff;
+    font-size:15px;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.login-btn:hover{
+    background:#f00000;
+    transform:translateY(-1px);
+}
+
+.login-error{
+    display:none;
+    margin-top:14px;
+    padding:11px;
+    border-radius:8px;
+    background:rgba(210,0,0,.12);
+    border:1px solid #7d0000;
+    color:#ff7777;
+    text-align:center;
+    font-size:13px;
+}
+
+/* =========================
+   LOADING
+========================= */
+
+#loadingPage{
+    display:none;
+    min-height:calc(100vh - 34px);
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:18px;
+    background:#080808;
+}
+
+.spinner{
+    width:50px;
+    height:50px;
+    border:4px solid #333;
+    border-top-color:#e00000;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+/* =========================
+   APP
+========================= */
+
+#app{
+    display:none;
+    min-height:calc(100vh - 34px);
+}
+
+.app-header{
+    height:70px;
+    background:#0e0e0e;
+    border-bottom:1px solid #242424;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 25px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:bold;
+}
+
+.brand-icon{
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    background:#fff;
+    overflow:hidden;
+}
+
+.brand-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.brand-name{
+    font-size:17px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.demo-user{
+    color:#aaa;
+    font-size:13px;
+}
+
+.logout-btn{
+    background:#1b1b1b;
+    color:#fff;
+    border:1px solid #333;
+    border-radius:8px;
+    padding:9px 14px;
+}
+
+.logout-btn:hover{
+    border-color:#d00000;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app-layout{
+    display:flex;
+    min-height:calc(100vh - 104px);
+}
+
+.sidebar{
+    width:230px;
+    background:#0c0c0c;
+    border-right:1px solid #222;
+    padding:20px 13px;
+}
+
+.menu-btn{
+    width:100%;
+    height:46px;
+    border:0;
+    background:transparent;
+    color:#999;
+    text-align:left;
+    padding:0 15px;
+    border-radius:9px;
+    margin-bottom:7px;
+    font-size:14px;
+}
+
+.menu-btn:hover{
+    background:#171717;
+    color:#fff;
+}
+
+.menu-btn.active{
+    background:#b90000;
+    color:#fff;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+    max-width:1500px;
+}
+
+/* =========================
+   PAGES
+========================= */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-title{
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.page-subtitle{
+    color:#888;
+    font-size:14px;
+    margin-bottom:28px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.welcome{
+    background:
+        linear-gradient(120deg,rgba(170,0,0,.22),rgba(30,0,0,.08)),
+        #111;
+    border:1px solid #292929;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:22px;
+}
+
+.welcome h2{
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+.welcome p{
+    color:#999;
+    font-size:14px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#111;
+    border:1px solid #292929;
+    border-radius:14px;
+    padding:21px;
+}
+
+.card-label{
+    color:#999;
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.card-value{
+    font-size:25px;
+    font-weight:bold;
+}
+
+.card-value.red{
+    color:#ff3838;
+}
+
+.card-small{
+    color:#777;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.section{
+    background:#111;
+    border:1px solid #292929;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:22px;
+}
+
+.section-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.section-header h3{
+    font-size:17px;
+}
+
+.primary-btn{
+    background:#d00000;
+    color:#fff;
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.primary-btn:hover{
+    background:#f00000;
+}
+
+.secondary-btn{
+    background:#202020;
+    color:#fff;
+    border:1px solid #363636;
+    border-radius:8px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.secondary-btn:hover{
+    background:#292929;
+}
+
+.table-wrap{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    color:#777;
+    font-size:12px;
+    font-weight:normal;
+    padding:12px;
+    border-bottom:1px solid #292929;
+}
+
+td{
+    padding:15px 12px;
+    border-bottom:1px solid #1f1f1f;
+    font-size:13px;
+}
+
+.amount-positive{
+    color:#29d36a;
+    font-weight:bold;
+}
+
+.amount-negative{
+    color:#ff4c4c;
+    font-weight:bold;
+}
+
+/* =========================
+   TRANSFER
+========================= */
+
+.transfer-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.transfer-header{
+    margin-bottom:25px;
+}
+
+.transfer-header h2{
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+.transfer-header p{
+    color:#888;
+    font-size:14px;
+}
+
+.progress{
+    display:flex;
+    align-items:center;
+    margin:25px 0 30px;
+}
+
+.progress-item{
+    display:flex;
+    align-items:center;
+    flex:1;
+}
+
+.progress-item:last-child{
+    flex:0;
+}
+
+.progress-circle{
+    width:34px;
+    height:34px;
+    min-width:34px;
+    border-radius:50%;
+    background:#222;
+    border:1px solid #444;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:bold;
+    color:#888;
+}
+
+.progress-item.active .progress-circle{
+    background:#c90000;
+    border-color:#c90000;
+    color:#fff;
+}
+
+.progress-item.done .progress-circle{
+    background:#333;
+    border-color:#c90000;
+    color:#fff;
+}
+
+.progress-line{
+    height:2px;
+    flex:1;
+    background:#292929;
+    margin:0 8px;
+}
+
+.progress-item.done .progress-line{
+    background:#9d0000;
+}
+
+.transfer-step{
+    display:none;
+}
+
+.transfer-step.active{
+    display:block;
+}
+
+.form-box{
+    background:#111;
+    border:1px solid #292929;
+    border-radius:15px;
+    padding:25px;
+}
+
+.form-box h3{
+    margin-bottom:7px;
+}
+
+.form-box > p{
+    color:#888;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    color:#999;
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    background:#080808;
+    color:#fff;
+    border:1px solid #333;
+    border-radius:8px;
+    padding:12px;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:#d00000;
+}
+
+.form-group textarea{
+    min-height:85px;
+    resize:vertical;
+}
+
+.action-row{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:15px;
+}
+
+/* SUMMARY */
+
+.summary{
+    background:#090909;
+    border:1px solid #292929;
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:22px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px 17px;
+    border-bottom:1px solid #1f1f1f;
+}
+
+.summary-row:last-child{
+    border-bottom:0;
+}
+
+.summary-label{
+    color:#888;
+    font-size:13px;
+}
+
+.summary-value{
+    text-align:right;
+    font-size:13px;
+    font-weight:bold;
+    word-break:break-word;
+}
+
+.summary-total{
+    font-size:20px;
+    color:#fff;
+}
+
+/* VALIDATION */
+
+.validation-box{
+    text-align:center;
+    padding:20px 10px;
+}
+
+.validation-icon{
+    width:70px;
+    height:70px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(210,0,0,.12);
+    border:1px solid #790000;
+    font-size:28px;
+}
+
+.fake-code{
+    max-width:300px;
+    margin:20px auto;
+    padding:15px;
+    border:1px dashed #555;
+    border-radius:10px;
+    background:#080808;
+    color:#aaa;
+    font-family:monospace;
+    letter-spacing:5px;
+}
+
+.warning{
+    max-width:650px;
+    margin:15px auto;
+    background:rgba(200,0,0,.08);
+    border:1px solid #630000;
+    color:#e9aaaa;
+    border-radius:10px;
+    padding:13px;
+    font-size:12px;
+    line-height:1.5;
+}
+
+/* BLOCKED */
+
+.blocked{
+    text-align:center;
+    padding:30px 15px;
+}
+
+.blocked-icon{
+    width:80px;
+    height:80px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#260000;
+    border:1px solid #8c0000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+}
+
+.blocked h2{
+    color:#ff4444;
+    margin-bottom:10px;
+}
+
+.blocked p{
+    color:#999;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.contact-box{
+    max-width:500px;
+    margin:22px auto;
+    padding:18px;
+    background:#0a0a0a;
+    border:1px solid #292929;
+    border-radius:10px;
+    text-align:left;
+}
+
+.contact-box div{
+    padding:7px 0;
+    font-size:13px;
+    color:#aaa;
+}
+
+.contact-box strong{
+    color:#fff;
+}
+
+/* =========================
+   HISTORY
+========================= */
+
+.status{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    background:#17291d;
+    color:#56db7d;
+}
+
+.status.simulation{
+    background:#281f0d;
+    color:#e8b956;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.app-footer{
+    margin-top:35px;
+    padding:20px;
+    border-top:1px solid #222;
+    text-align:center;
+    color:#555;
+    font-size:11px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:850px){
+
+    .sidebar{
+        width:75px;
+        padding:15px 8px;
+    }
+
+    .menu-btn{
+        font-size:0;
+        text-align:center;
+        padding:0;
+    }
+
+    .menu-btn::before{
+        content:"•";
+        font-size:22px;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .app-header{
+        padding:0 13px;
+        height:62px;
+    }
+
+    .demo-user{
+        display:none;
+    }
+
+    .brand-name{
+        font-size:14px;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+    .page-title{
+        font-size:22px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .progress-circle{
+        width:29px;
+        height:29px;
+        min-width:29px;
+        font-size:10px;
+    }
+
+    .progress-line{
+        margin:0 4px;
+    }
+
+    .summary-row{
+        flex-direction:column;
+        gap:5px;
+    }
+
+    .summary-value{
+        text-align:left;
+    }
+
+    .action-row{
+        flex-direction:column;
+    }
+
+    .action-row button{
+        width:100%;
+    }
+
+    .login-box{
+        padding:30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     DEMO BANNER
+========================= -->
+
+
+<!-- =========================
+     LOGIN PAGE
+========================= -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <div class="logo-icon">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDDyEdaCskG273M5cIbcqStL_lCqTNyWkJ-GsZzeHYVg&s=10"
+                alt="Logo"
+            >
+        </div>
+
+        <div class="logo-title">
+            
+        </div>
+
+        <div class="logo-subtitle">
+            Espace client
+        </div>
+
+        <div class="input-group">
+            <label>Identifiant</label>
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Votre identifiant"
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Code d'accès</label>
+
+            <div class="input-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="••••"
+                    readonly
+                >
+
+                <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="togglePassword()"
+                    id="eyeButton"
+                >
+                    👁
+                </button>
+            </div>
+        </div>
+
+        <div class="keypad">
+
+            <button class="key" onclick="addDigit('1')">1</button>
+            <button class="key" onclick="addDigit('2')">2</button>
+            <button class="key" onclick="addDigit('3')">3</button>
+
+            <button class="key" onclick="addDigit('4')">4</button>
+            <button class="key" onclick="addDigit('5')">5</button>
+            <button class="key" onclick="addDigit('6')">6</button>
+
+            <button class="key" onclick="addDigit('7')">7</button>
+            <button class="key" onclick="addDigit('8')">8</button>
+            <button class="key" onclick="addDigit('9')">9</button>
+
+            <button class="key delete" onclick="deleteDigit()">⌫</button>
+            <button class="key" onclick="addDigit('0')">0</button>
+            <button class="key clear" onclick="clearPassword()">C</button>
+
+        </div>
+
+        <button class="login-btn" onclick="login()">
+            SE CONNECTER
+        </button>
+
+        <div class="login-error" id="loginError">
+            Identifiant ou code d'accès incorrect.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     LOADING
+========================= -->
+
+<div id="loadingPage">
+
+    <div class="spinner"></div>
+
+    <div style="color:#aaa;font-size:14px;">
+        Connexion à votre espace...
+    </div>
+
+</div>
+
+<!-- =========================
+     APPLICATION
+========================= -->
+
+<div id="app">
+
+    <!-- HEADER -->
+
+    <header class="app-header">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <img
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDDyEdaCskG273M5cIbcqStL_lCqTNyWkJ-GsZzeHYVg&s=10"
+                    alt="Logo"
+                >
+            </div>
+
+            <div class="brand-name">
+               
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <div class="demo-user">
+                Client 
+            </div>
+
+            <button
+                class="logout-btn"
+                onclick="logout()"
+            >
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <button
+                class="menu-btn active"
+                onclick="showPage('dashboardPage',this)"
+            >
+                🏠 &nbsp; Tableau de bord
+            </button>
+
+            <button
+                class="menu-btn"
+                onclick="openTransfer()"
+            >
+                💸 &nbsp; Nouveau transfert
+            </button>
+
+            <button
+                class="menu-btn"
+                onclick="showPage('historyPage',this)"
+            >
+                📋 &nbsp; Historique
+            </button>
+
+        </aside>
+
+        <!-- CONTENT -->
+
+        <main class="content">
+
+            <!-- =========================
+                 DASHBOARD
+            ========================= -->
+
+            <section
+                id="dashboardPage"
+                class="page active"
+            >
+
+                <div class="welcome">
+
+                    <h2>
+                        Bienvenue Florian Strauss
+                    </h2>
+
+                    <p>
+                       
+                    </p>
+
+                </div>
+
+                <div class="cards">
+
+                    <div class="card">
+
+                        <div class="card-label">
+                            Solde disponible
+                        </div>
+
+                        <div class="card-value">
+                            1 800 000,00 €
+                        </div>
+
+                        <div class="card-small">
+                            Solde
+                        </div>
+
+                    </div>
+
+                    <div class="card">
+
+                        
+
+                        <div class="card-label">
+                            Statut du compte
+                        </div>
+
+                        <div class="card-value red">
+                            BLOQUER
+                        </div>
+
+                        <div class="card-small">
+                            
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            Dernières opérations
+                        </h3>
+
+                        <button
+                            class="primary-btn"
+                            onclick="openTransfer()"
+                        >
+                            + Nouveau transfert
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Libellé</th>
+                                    <th>Type</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>02/11/2026</td>
+                                    <td>Approvisionnement </td>
+                                    <td>Crédit</td>
+                                    <td class="amount-positive">
+                                        +1 800 000,00 €
+                                    </td>
+                                    <td>
+                                        <span class="status simulation">
+                                            
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>01/11/2021</td>
+                                    <td>Opération de </td>
+                                    <td>Débit</td>
+                                    <td class="amount-negative">
+                                        -2 500,00 €
+                                    </td>
+                                    <td>
+                                        <span class="status simulation">
+                                            
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>30/10/2022</td>
+                                    <td>Crédit </td>
+                                    <td>Crédit</td>
+                                    <td class="amount-positive">
+                                        +7 500,00 €
+                                    </td>
+                                    <td>
+                                        <span class="status simulation">
+                                            
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="app-footer">
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 TRANSFER PAGE
+            ========================= -->
+
+            <section
+                id="transferPage"
+                class="page"
+            >
+
+                <div class="transfer-container">
+
+                    <div class="transfer-header">
+
+                        <h2>
+                            Nouveau transfert
+                        </h2>
+
+                        <p>
+                            
+                        </p>
+
+                    </div>
+
+                    <!-- PROGRESS -->
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-item active"
+                            id="progress1"
+                        >
+                            <div class="progress-circle">
+                                1
+                            </div>
+
+                            <div class="progress-line"></div>
+                        </div>
+
+                        <div
+                            class="progress-item"
+                            id="progress2"
+                        >
+                            <div class="progress-circle">
+                                2
+                            </div>
+
+                            <div class="progress-line"></div>
+                        </div>
+
+                        <div
+                            class="progress-item"
+                            id="progress3"
+                        >
+                            <div class="progress-circle">
+                                3
+                            </div>
+
+                            <div class="progress-line"></div>
+                        </div>
+
+                        <div
+                            class="progress-item"
+                            id="progress4"
+                        >
+                            <div class="progress-circle">
+                                4
+                            </div>
+
+                            <div class="progress-line"></div>
+                        </div>
+
+                        <div
+                            class="progress-item"
+                            id="progress5"
+                        >
+                            <div class="progress-circle">
+                                5
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         STEP 1
+                    ====================== -->
+
+                    <div
+                        id="step1"
+                        class="transfer-step active"
+                    >
+
+                        <div class="form-box">
+
+                            <h3>
+                                Informations du bénéficiaire
+                            </h3>
+
+                            <p>
+                                Saisissez des informations 
+                            </p>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Nom complet
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="beneficiary"
+                                        placeholder="Ex : Jean Dupont"
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Banque
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="bank"
+                                        placeholder="Ex : Banque Exemple"
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        IBAN 
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="iban"
+                                        placeholder="FR00 XXXX XXXX XXXX XXXX XXXX XXX"
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Pays
+                                    </label>
+
+                                    <select id="country">
+
+                                        <option value="">
+                                            Sélectionner
+                                        </option>
+
+                                        <option>
+                                            France
+                                        </option>
+
+                                        <option>
+                                            Côte d'Ivoire
+                                        </option>
+										
+										<option>
+                                            Côte d'Ivoire
+                                        </option>
+										<option>
+                                            Côte d'Ivoire
+                                        </option>
+
+                                        <option>
+                                            Espagne
+                                        </option>
+
+                                        <option>
+                                            Allemagne
+                                        </option>
+
+                                        <option>
+                                            Belgique
+                                        </option>
+
+                                        <option>
+                                            Italie
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group full">
+
+                                    <label>
+                                        Référence du transfert
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="reference"
+                                        placeholder="Référence facultative"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                            <div class="action-row">
+
+                                <button
+                                    class="secondary-btn"
+                                    onclick="showPage('dashboardPage')"
+                                >
+                                    Annuler
+                                </button>
+
+                                <button
+                                    class="primary-btn"
+                                    onclick="nextStep(2)"
+                                >
+                                    Continuer →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         STEP 2
+                    ====================== -->
+
+                    <div
+                        id="step2"
+                        class="transfer-step"
+                    >
+
+                        <div class="form-box">
+
+                            <h3>
+                                Montant du transfert
+                            </h3>
+
+                            <p>
+                                Définissez le montant et les informations de l'opération fictive.
+                            </p>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Montant
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="amount"
+                                        placeholder="0.00"
+                                        min="0"
+                                        step="0.01"
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Devise
+                                    </label>
+
+                                    <select id="currency">
+
+                                        <option>
+                                            EUR — Euro
+                                        </option>
+
+                                        <option>
+                                            USD — Dollar américain
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Type de transfert
+                                    </label>
+
+                                    <select id="transferType">
+
+                                        <option>
+                                            Transfert standard
+                                        </option>
+
+                                        <option>
+                                            Transfert international
+                                        </option>
+
+                                        <option>
+                                            Transfert instantané — simulation
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Motif
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="reason"
+                                        placeholder="Motif du transfert"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                            <div class="warning">
+                                Les montants affichés sur cette page sont purement fictifs.
+                                Aucun débit ou crédit réel ne sera effectué.
+                            </div>
+
+                            <div class="action-row">
+
+                                <button
+                                    class="secondary-btn"
+                                    onclick="nextStep(1)"
+                                >
+                                    ← Retour
+                                </button>
+
+                                <button
+                                    class="primary-btn"
+                                    onclick="prepareSummary()"
+                                >
+                                    Vérifier le transfert →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         STEP 3
+                    ====================== -->
+
+                    <div
+                        id="step3"
+                        class="transfer-step"
+                    >
+
+                        <div class="form-box">
+
+                            <h3>
+                                Vérification du transfert
+                            </h3>
+
+                            <p>
+                                Vérifiez les informations avant la validation de la simulation.
+                            </p>
+
+                            <div class="summary">
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Bénéficiaire
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryBeneficiary"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Banque
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryBank"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        IBAN
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryIban"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Pays
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryCountry"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Type
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryType"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Motif
+                                    </div>
+
+                                    <div
+                                        class="summary-value"
+                                        id="summaryReason"
+                                    >
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Frais
+                                    </div>
+
+                                    <div class="summary-value">
+                                        0,00 € — simulation
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <div class="summary-label">
+                                        Montant total
+                                    </div>
+
+                                    <div
+                                        class="summary-value summary-total"
+                                        id="summaryAmount"
+                                    >
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="warning">
+                                Cette confirmation est uniquement visuelle.
+                                Elle ne déclenche aucune opération bancaire.
+                            </div>
+
+                            <div class="action-row">
+
+                                <button
+                                    class="secondary-btn"
+                                    onclick="nextStep(2)"
+                                >
+                                    ← Modifier
+                                </button>
+
+                                <button
+                                    class="primary-btn"
+                                    onclick="nextStep(4)"
+                                >
+                                    Continuer →
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         STEP 4
+                    ====================== -->
+
+                    <div
+                        id="step4"
+                        class="transfer-step"
+                    >
+
+                        <div class="form-box">
+
+                            <div class="validation-box">
+
+                                <div class="validation-icon">
+                                    🔐
+                                </div>
+
+                                <h3>
+                                    Validation de sécurité
+                                </h3>
+
+                                <p style="color:#888;margin-top:8px;">
+                                    Cette étape représente une validation fictive.
+                                </p>
+
+                                <div class="fake-code">
+                                    DEMO-4821
+                                </div>
+
+                                <div class="warning">
+
+                                    <strong>Simulation uniquement.</strong><br>
+
+                                    Le code affiché ci-dessus n'est pas un véritable
+                                    code bancaire et ne doit pas être utilisé pour
+                                    effectuer une opération réelle.
+
+                                </div>
+
+                                <div class="action-row">
+
+                                    <button
+                                        class="secondary-btn"
+                                        onclick="nextStep(3)"
+                                    >
+                                        ← Retour
+                                    </button>
+
+                                    <button
+                                        class="primary-btn"
+                                        onclick="finishTransfer()"
+                                    >
+                                        Valider la simulation
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         STEP 5
+                    ====================== -->
+
+                    <div
+                        id="step5"
+                        class="transfer-step"
+                    >
+
+                        <div class="form-box">
+
+                            <div class="blocked">
+
+                                <div class="blocked-icon">
+                                    🔒
+                                </div>
+
+                                <h2>
+                                    Simulation terminée
+                                </h2>
+
+                                <p>
+                                    Votre compte est bloqué, le parcours est volontairement
+                                    arrêté à cette étape.
+                                </p>
+
+                                <p style="margin-top:10px;">
+                                    Aucune transaction bancaire n'a été exécutée,
+                                    aucun compte n'a été débité et aucun bénéficiaire
+                                    n'a reçu de fonds, contactez le service client.
+                                </p>
+
+                                <div class="contact-box">
+
+                                    <div>
+                                        <strong>Service client :</strong>
+                                        sgbci
+                                    </div>
+
+                                    <div>
+                                        <strong>Téléphone :</strong>
+                                        +225 27 20 20 11 11
+                                    </div>
+
+                                    <div>
+                                        <strong>Email :</strong>
+                                        service-client@sgbci.com
+                                    </div>
+
+                                    <div>
+                                        <strong>Référence :</strong>
+                                        TRANSFER
+                                    </div>
+
+                                </div>
+
+                                <button
+                                    class="primary-btn"
+                                    onclick="resetTransfer()"
+                                >
+                                    Effectuer une nouvelle 
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 HISTORY
+            ========================= -->
+
+            <section
+                id="historyPage"
+                class="page"
+            >
+
+                <div class="page-title">
+                    Historique
+                </div>
+
+                <div class="page-subtitle">
+                    Historique fictif des opérations .
+                </div>
+
+                <div class="section">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Opération</th>
+                                    <th>Référence</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+                                        02/11/2026
+                                    </td>
+
+                                    <td>
+                                        Approvisionnement
+                                    </td>
+
+                                    <td>
+                                        SGBCI-001
+                                    </td>
+
+                                    <td class="amount-positive">
+                                        +18 233 000,00 €
+                                    </td>
+
+                                    <td>
+                                        <span class="status simulation">
+                                            Transfert
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+                                        01/11/2026
+                                    </td>
+
+                                    <td>
+                                        Transfert
+                                    </td>
+
+                                    <td>
+                                        SGBCI-002
+                                    </td>
+
+                                    <td class="amount-negative">
+                                        -2 500,00 €
+                                    </td>
+
+                                    <td>
+                                        <span class="status simulation">
+                                            Simulation
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+                                        30/10/2026
+                                    </td>
+
+                                    <td>
+                                        Crédit
+                                    </td>
+
+                                    <td>
+                                        SGBCI-003
+                                    </td>
+
+                                    <td class="amount-positive">
+                                        +7 500,00 €
+                                    </td>
+
+                                    <td>
+                                        <span class="status simulation">
+                                            Simulation
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="app-footer">
+                    Toutes les opérations présentées .
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================
+   IDENTIFIANTS DE DÉMONSTRATION
+========================================= */
+
+const USERNAME_CORRECT = "SGBCI0706S";
+const PASSWORD_CORRECT = "07061713";
+
+
+/* =========================================
+   CLAVIER NUMÉRIQUE
+========================================= */
+
+function addDigit(digit){
+
+    const password = document.getElementById("password");
+
+    if(password.value.length < 8){
+        password.value += digit;
+    }
+}
+
+
+function deleteDigit(){
+
+    const password = document.getElementById("password");
+
+    password.value = password.value.slice(0,-1);
+}
+
+
+function clearPassword(){
+
+    document.getElementById("password").value = "";
+}
+
+
+function togglePassword(){
+
+    const password = document.getElementById("password");
+    const eye = document.getElementById("eyeButton");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        eye.textContent = "🙈";
+
+    }else{
+
+        password.type = "password";
+        eye.textContent = "👁";
+
+    }
+}
+
+
+/* =========================================
+   CONNEXION
+========================================= */
+
+function login(){
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const error =
+        document.getElementById("loginError");
+
+    if(
+        username === USERNAME_CORRECT &&
+        password === PASSWORD_CORRECT
+    ){
+
+        error.style.display = "none";
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("loadingPage").style.display = "flex";
+
+        setTimeout(function(){
+
+            document.getElementById("loadingPage").style.display = "none";
+
+            document.getElementById("app").style.display = "block";
+
+        },1500);
+
+    }else{
+
+        error.style.display = "block";
+
+    }
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showPage(pageId, clickedButton){
+
+    document.querySelectorAll(".page").forEach(function(page){
+
+        page.classList.remove("active");
+
+    });
+
+    const page =
+        document.getElementById(pageId);
+
+    if(page){
+        page.classList.add("active");
+    }
+
+
+    document.querySelectorAll(".menu-btn").forEach(function(button){
+
+        button.classList.remove("active");
+
+    });
+
+
+    if(clickedButton){
+
+        clickedButton.classList.add("active");
+
+    }else{
+
+        document.querySelectorAll(".menu-btn").forEach(function(button){
+
+            if(
+                button.textContent.includes("Tableau de bord") &&
+                pageId === "dashboardPage"
+            ){
+                button.classList.add("active");
+            }
+
+        });
+
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================
+   OUVERTURE TRANSFERT
+========================================= */
+
+function openTransfer(){
+
+    resetTransfer(false);
+
+    showPage("transferPage");
+
+    document.querySelectorAll(".menu-btn").forEach(function(button){
+
+        button.classList.remove("active");
+
+    });
+
+}
+
+
+/* =========================================
+   ÉTAPES TRANSFERT
+========================================= */
+
+function nextStep(number){
+
+    document.querySelectorAll(".transfer-step").forEach(function(step){
+
+        step.classList.remove("active");
+
+    });
+
+    const selected =
+        document.getElementById("step" + number);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+
+    for(let i=1;i<=5;i++){
+
+        const progress =
+            document.getElementById("progress" + i);
+
+        if(!progress) continue;
+
+        progress.classList.remove("active");
+        progress.classList.remove("done");
+
+        if(i < number){
+
+            progress.classList.add("done");
+
+        }else if(i === number){
+
+            progress.classList.add("active");
+
+        }
+
+    }
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================
+   PRÉPARER RÉSUMÉ
+========================================= */
+
+function prepareSummary(){
+
+    const beneficiary =
+        document.getElementById("beneficiary").value.trim();
+
+    const bank =
+        document.getElementById("bank").value.trim();
+
+    const iban =
+        document.getElementById("iban").value.trim();
+
+    const country =
+        document.getElementById("country").value;
+
+    const amount =
+        parseFloat(document.getElementById("amount").value);
+
+    const reference =
+        document.getElementById("reference").value.trim();
+
+    const transferType =
+        document.getElementById("transferType").value;
+
+    const reason =
+        document.getElementById("reason").value.trim();
+
+    const currency =
+        document.getElementById("currency").value;
+
+
+    if(!beneficiary){
+
+        alert("Veuillez saisir le nom du bénéficiaire.");
+
+        return;
+    }
+
+    if(!bank){
+
+        alert("Veuillez saisir la banque.");
+
+        return;
+    }
+
+    if(!iban){
+
+        alert("Veuillez saisir un IBAN fictif.");
+
+        return;
+    }
+
+    if(!country){
+
+        alert("Veuillez sélectionner un pays.");
+
+        return;
+    }
+
+    if(!amount || amount <= 0){
+
+        alert("Veuillez saisir un montant valide.");
+
+        return;
+    }
+
+
+    document.getElementById("summaryBeneficiary").textContent =
+        beneficiary;
+
+    document.getElementById("summaryBank").textContent =
+        bank;
+
+    document.getElementById("summaryIban").textContent =
+        iban;
+
+    document.getElementById("summaryCountry").textContent =
+        country;
+
+    document.getElementById("summaryType").textContent =
+        transferType;
+
+    document.getElementById("summaryReason").textContent =
+        reason || "Non renseigné";
+
+    document.getElementById("summaryAmount").textContent =
+        formatMoney(amount,currency);
+
+
+    if(reference){
+
+        document.getElementById("summaryReason").textContent =
+            (reason || "Non renseigné") +
+            " — Réf. " +
+            reference;
+
+    }
+
+
+    nextStep(3);
+}
+
+
+/* =========================================
+   FORMAT MONNAIE
+========================================= */
+
+function formatMoney(amount,currency){
+
+    const value =
+        new Intl.NumberFormat(
+            "fr-FR",
+            {
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+            }
+        ).format(amount);
+
+    return value + " " +
+        (currency.startsWith("EUR") ? "€" : "$");
+}
+
+
+/* =========================================
+   FIN DE SIMULATION
+========================================= */
+
+function finishTransfer(){
+
+    /*
+       IMPORTANT :
+       Aucun paiement réel.
+       Aucun appel API.
+       Aucun débit.
+       Aucun transfert.
+    */
+
+    nextStep(5);
+}
+
+
+/* =========================================
+   RESET TRANSFERT
+========================================= */
+
+function resetTransfer(returnDashboard = true){
+
+    document.getElementById("beneficiary").value = "";
+    document.getElementById("bank").value = "";
+    document.getElementById("iban").value = "";
+    document.getElementById("country").value = "";
+    document.getElementById("reference").value = "";
+
+    document.getElementById("amount").value = "";
+    document.getElementById("currency").value =
+        "EUR — Euro";
+
+    document.getElementById("transferType").value =
+        "Transfert standard";
+
+    document.getElementById("reason").value = "";
+
+
+    document.querySelectorAll(".transfer-step").forEach(function(step){
+
+        step.classList.remove("active");
+
+    });
+
+    document.getElementById("step1").classList.add("active");
+
+
+    for(let i=1;i<=5;i++){
+
+        const progress =
+            document.getElementById("progress" + i);
+
+        progress.classList.remove("active");
+        progress.classList.remove("done");
+
+    }
+
+    document.getElementById("progress1")
+        .classList.add("active");
+
+
+    if(returnDashboard){
+
+        showPage("dashboardPage");
+
+    }
+
+}
+
+
+/* =========================================
+   DÉCONNEXION
+========================================= */
+
+function logout(){
+
+    document.getElementById("app").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "flex";
+
+    document.getElementById("username").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("loginError").style.display = "none";
+
+    resetTransfer(false);
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================
+   TOUCHES CLAVIER
+========================================= */
+
+document.addEventListener("keydown",function(event){
+
+    if(
+        document.getElementById("loginPage").style.display !== "none"
+    ){
+
+        if(/^[0-9]$/.test(event.key)){
+
+            addDigit(event.key);
+
+        }
+
+        if(event.key === "Backspace"){
+
+            deleteDigit();
+
+        }
+
+        if(event.key === "Enter"){
+
+            login();
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
